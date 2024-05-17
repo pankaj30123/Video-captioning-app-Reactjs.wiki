@@ -7,5 +7,5 @@
 ## step 2 :   
                (a)  cd project-name
                (b)  npm install
-               (c)  npm  dev
+               (c)  npm run dev
               
