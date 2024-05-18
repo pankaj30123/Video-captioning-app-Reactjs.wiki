@@ -35,6 +35,7 @@ plugins: [],
  ###  /* src/index.css */
 
 ```css
+  // index.css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -45,6 +46,8 @@ plugins: [],
 ##  1 ) State Management with useState:
  ### Used useState for managing component state
 ```javascript 
+ // App.jsx
+
 import { useState } from "react";
 
 const [videoUrl, setVideoUrl] = useState("");
@@ -70,6 +73,8 @@ const videoRef = useRef(null);
 ### Implemented logic to add captions when the user clicks "Add Caption"
  
 ```javascript 
+      // App.jsx
+     
   const handleAddCaption = () => {
     if (videoUrl && captionText && captionTime) {
       if (!videoSource) {
@@ -92,6 +97,8 @@ const videoRef = useRef(null);
 
 ### Used useEffect for adding event listener to update current caption.
  ```javascript 
+       // App.jsx
+
  useEffect(() => {
     const videoElement = videoRef.current;
     const handleTimeUpdate = () => {
@@ -116,6 +123,8 @@ const videoRef = useRef(null);
 ### Designed UI using Tailwind CSS for responsiveness.
  
 ```css
+     // App.jsx
+
  <div className="flex flex-col lg:flex-row lg:space-x-6 space-y-6 lg:space-y-0">
           <div className="flex-1">
             <div className="space-y-4">
@@ -200,6 +209,8 @@ const videoRef = useRef(null);
 ### Ensured proper labeling and contrast for accessibility
  
 ```css
+    // App.jsx
+
  <label htmlFor="videoUrl" className="block text-sm font-medium text-gray-700">
   Video URL:
 </label>
@@ -210,6 +221,8 @@ const videoRef = useRef(null);
 #  7 ) Imports:
  
 ```javascript
+    // main.jsx
+
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
@@ -218,12 +231,24 @@ import "./index.css";
 
 #  8) Rendering with Concurrent Mode and StrictMode:
   ```javascript 
+     main.jsx
+   
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
 ```
+
+
+
+#   Note    : I  would build next given more time to optimize for user experience
+###   1)   Integrate with translation services to offer automatic translation of captions into multiple languages, 
+###   2)    options to personalize their captioning experience, such as choosing different caption styles, fonts, and colors, and adjusting the position and size of captions on the video player.
+
+
+
+
 
  
 
